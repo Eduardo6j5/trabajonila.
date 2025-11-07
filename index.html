@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda de Servicios</title>
+
+    <style>
+        /* Estilos generales */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 1rem 0;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        /* Buscador */
+        .buscador {
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .buscador input {
+            width: 80%;
+            max-width: 400px;
+            padding: 0.5rem;
+            font-size: 1rem;
+        }
+
+        /* Contenedor de servicios */
+        .servicios {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            padding: 20px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* Tarjetas */
+        .card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        /* Imágenes */
+        .imagen-servicio {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-bottom: 2px solid #007bff;
+        }
+
+        /* Texto dentro de la tarjeta */
+        .card h3 {
+            margin-top: 10px;
+            color: #007bff;
+        }
+
+        .card p {
+            margin: 6px 0;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            background-color: #333;
+            color: white;
+            padding: 1rem;
+        }
+
+        /* Responsivo extra para pantallas pequeñas */
+        @media (max-width: 600px) {
+            .buscador input {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Agenda de Servicios</h1>
+    </header>
+
+    <main>
+        <section class="buscador">
+            <h2>Encuentra el profesional que necesitas</h2>
+            <input type="text" id="buscar" placeholder="Buscar por profesión o nombre...">
+        </section>
+
+        <section id="lista-servicios" class="servicios"></section>
+    </main>
+
+    <script>
+        // Datos simulados de profesionales con imágenes
+        const servicios = [
+            { 
+                nombre: "Carlos López", 
+                profesion: "Plomero", 
+                telefono: "555-1234", 
+                ciudad: "Ciudad de México", 
+                imagen: "plomero.jpg"
+            },
+            { 
+                nombre: "Roberto García", 
+                profesion: "Electricista", 
+                telefono: "555-5678", 
+                ciudad: "Guadalajara", 
+                imagen: "electricista.jpg"
+            },
+            { 
+                nombre: "Ana Maria", 
+                profesion: "Diseñador Gráfico", 
+                telefono: "555-8765", 
+                ciudad: "Monterrey", 
+                imagen: "diseño.jpeg"
+            },
+            { 
+                nombre: "Jose Torres", 
+                profesion: "Carpintera", 
+                telefono: "555-2345", 
+                ciudad: "Puebla", 
+                imagen: "Carpintero.jpeg"
+            },
+            { 
+                nombre: "Haziel Ramírez", 
+                profesion: "Jardinero", 
+                telefono: "555-9988", 
+                ciudad: "Querétaro", 
+                imagen: "jardinero.webp"
+            }
+        ];
+
+        // Mostrar los servicios en la página
+        const contenedor = document.getElementById("lista-servicios");
+
+        function mostrarServicios(lista) {
+            contenedor.innerHTML = "";
+            lista.forEach(s => {
+                const card = document.createElement("div");
+                card.classList.add("card");
+                card.innerHTML = `
+                    <img src="${s.imagen}" alt="${s.profesion}" class="imagen-servicio">
+                    <h3>${s.nombre}</h3>
+                    <p><strong>Profesión:</strong> ${s.profesion}</p>
+                    <p><strong>Teléfono:</strong> ${s.telefono}</p>
+                    <p><strong>Ciudad:</strong> ${s.ciudad}</p>
+                `;
+                contenedor.appendChild(card);
+            });
+        }
+
+        mostrarServicios(servicios);
+
+        // Función de búsqueda
+        document.getElementById("buscar").addEventListener("input", e => {
+            const texto = e.target.value.toLowerCase();
+            const filtrados = servicios.filter(s =>
+                s.nombre.toLowerCase().includes(texto) ||
+                s.profesion.toLowerCase().includes(texto) ||
+                s.ciudad.toLowerCase().includes(texto)
+            );
+            mostrarServicios(filtrados);
+        });
+    </script>
+
+</body>
+</html>
